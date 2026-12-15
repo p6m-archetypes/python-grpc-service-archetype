@@ -1,6 +1,7 @@
 # Keep host state out of the image build context (S8): virtualenvs, bytecode caches, and
 # host-generated proto stubs' backups from a local `make proto` would bloat the context and can
-# shadow the in-image install.
+# shadow the in-image install. The Dockerfile copies the whole repo (COPY . .), so don't exclude
+# anything the build reads: README.md stays in, since pyproject.toml's `readme` may point at it.
 .venv/
 **/__pycache__/
 *.pyc
@@ -8,4 +9,7 @@
 .pytest_cache/
 .git/
 .platform/
-*.md
+# Local settings: the platform injects configuration at deploy time, and a workstation's .env can
+# hold credentials, so none of it goes into the image.
+.env
+.env.*
